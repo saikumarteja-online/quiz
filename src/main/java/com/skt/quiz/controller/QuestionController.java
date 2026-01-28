@@ -20,6 +20,7 @@ public class QuestionController {
     @PostMapping("/loadquestions")
     public String loadQuestion(@RequestBody List<Question> question){
         service.loadQuestions(question);
+        System.out.println("Questions added");;
         return "Success";
     }
 
