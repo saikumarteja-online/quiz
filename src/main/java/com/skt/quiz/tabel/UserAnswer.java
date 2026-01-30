@@ -18,15 +18,15 @@ public class UserAnswer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "quiz_attempt_id")
-    private QuizAttempt quizAttempt;
+    private String selectedOption;
 
-    @ManyToOne
+    private Boolean isCorrect;
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "question_id")
     private Question question;
 
-    private String selectedOption;
-
-    private boolean isCorrect;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "quiz_attempt_id")
+    private QuizAttempt quizAttempt;
 }

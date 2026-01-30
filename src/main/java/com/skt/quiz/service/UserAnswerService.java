@@ -49,7 +49,7 @@ public class UserAnswerService {
             userAnswer.setQuizAttempt(attempt);
             userAnswer.setQuestion(question);
             userAnswer.setSelectedOption(answerDTO.getSelectedOption());
-            userAnswer.setCorrect(isCorrect);
+            userAnswer.setIsCorrect(isCorrect);
 
             userAnswerRepo.save(userAnswer); // ✅ SAVE INSIDE LOOP
         }

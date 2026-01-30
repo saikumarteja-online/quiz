@@ -17,7 +17,7 @@ public class UserAnswerController {
 
     @PostMapping("/submit")
     public String submitAnswers(@RequestBody UserAnswerDTO answers){
-        System.out.println(answers.getQuizattemptID());
+
         if (answers.getAnswers() != null) {
             for (AnswerDTO a : answers.getAnswers()) {
                 System.out.println("questionId = " + a.getQuestionId());
