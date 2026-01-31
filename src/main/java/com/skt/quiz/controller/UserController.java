@@ -1,10 +1,14 @@
 package com.skt.quiz.controller;
 
 
+import com.skt.quiz.DTO.QuizResultDTO;
 import com.skt.quiz.DTO.UserAttemptResponseDTO;
+import com.skt.quiz.repo.UserAnswerRepo;
+import com.skt.quiz.service.QuizResultService;
 import com.skt.quiz.service.UserService;
 import com.skt.quiz.tabel.QuizAttempt;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,7 +19,8 @@ public class UserController {
 
     @Autowired
     private UserService service;
-
+    @Autowired
+    private QuizResultService quizResultService;
 //    private UserAnswerService answerService;
 
     @GetMapping("/checkuser/{username}")
@@ -46,6 +51,14 @@ public class UserController {
                 attempt.getUser().getUsername(),
                 attempt.getId()
         );
+    }
+
+    @GetMapping("/quiz-attempt/{id}/result")
+    public ResponseEntity<List<QuizResultDTO>> getQuizResult(
+            @PathVariable Long id) {
+
+
+        return ResponseEntity.ok(quizResultService.getQuizResult(id));
     }
 
 

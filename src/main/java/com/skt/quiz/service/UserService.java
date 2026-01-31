@@ -1,10 +1,10 @@
 package com.skt.quiz.service;
 
 import com.skt.quiz.repo.QuizAttemptRepo;
+import com.skt.quiz.repo.UserAnswerRepo;
 import com.skt.quiz.repo.UserRepo;
 import com.skt.quiz.tabel.QuizAttempt;
 import com.skt.quiz.tabel.User;
-import com.skt.quiz.tabel.UserAnswer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +17,8 @@ public class UserService {
     private UserRepo userRepo;
     @Autowired
     private QuizAttemptRepo quizAttemptRepo;
+    @Autowired
+    private UserAnswerRepo userAnswerRepo;
 
     public boolean userExists(String username) {
         return userRepo.existsByUsername(username);
@@ -62,4 +64,14 @@ public QuizAttempt startQuiz(String username) {
     return quizAttemptRepo.save(attempt);
 }
 
+
+//public List<ReviewAnswersDTO> reviewAnswer(int quizAttemptID){
+//    List<ReviewAnswersDTO> ans = new ArrayList<>();
+//    int i=0;
+//    List<UserAnswer> userAnswer  =  userAnswerRepo.getquizAttempt(quizAttemptID);
+//    for(UserAnswer ua : userAnswer){
+//        ans.get(i).setQuestion(userAnswer.get(i).getQuestion());
+//    }
+//
+//}
 }
